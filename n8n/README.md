@@ -7,9 +7,10 @@ Start -> Config -> Login -> Ask agent (no approval) -> Write waiting? --yes--> H
                                                           \--no--> Read-only answer                        \--no--> Rejected: nothing saved
 ```
 
-1. **Login** calls `POST /login` and gets a token. The password is read from the n8n environment variable
-   `NEXORA_PASSWORD` (the demo password from `config.yaml`); it is not stored in the workflow file.
-   If your n8n blocks `$env`, replace the expression with an n8n *Credential* (Header Auth) instead.
+1. **Login** calls `POST /login` and gets a token. The password comes from the `password` field of the **Config** node.
+   The file only holds a placeholder: after importing, open **Config** and type the demo password (`auth.demo_password`
+   in `config.yaml`). Do not export and commit the workflow after typing it. (n8n blocks `$env` variables by default,
+   so an environment variable would arrive empty.)
 2. **Ask agent (no approval)** calls `POST /agent/run` with `approved: false`. The agent plans, and the write tool
    `generate_business_report` stops at `pending_approval`: nothing is saved.
 3. **Write waiting?** checks `pending_approval`. A read-only request (for example "How much did we spend this month?")

@@ -41,6 +41,12 @@
               "name": "request",
               "value": "Generate and save a monthly financial report",
               "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "password",
+              "value": "TYPE-THE-PASSWORD-IN-N8N",
+              "type": "string"
             }
           ]
         },
@@ -61,7 +67,7 @@
         "url": "={{ $('Config').item.json.api_base }}/login",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ employee_id: $('Config').item.json.employee_id, password: $env.NEXORA_PASSWORD }) }}",
+        "jsonBody": "={{ JSON.stringify({ employee_id: $('Config').item.json.employee_id, password: $('Config').item.json.password }) }}",
         "options": {}
       }
     },
