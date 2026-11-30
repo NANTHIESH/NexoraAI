@@ -23,3 +23,5 @@ mcp>=1.9,<2
 langgraph>=1.0,<2
 
 # The React front end is not a Python package: run `npm install` in web/ (see web/package.json).
+langfuse>=5
+gradio>=5

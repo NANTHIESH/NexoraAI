@@ -1,0 +1,329 @@
+[
+  {
+    "n": 1,
+    "request": "What is our company's annual leave policy?",
+    "plan_source": "llm",
+    "plan": [
+      "search_company_knowledge"
+    ],
+    "answer_source": "llm",
+    "answer": "Our company's annual leave policy is as follows:\n\n* Full-time employees get 25 days of paid vacation per year.\n* Part-time employees get a proportional number of days.",
+    "model_calls": 3,
+    "tool_calls": 1,
+    "prompt_tokens": 1406,
+    "completion_tokens": 96,
+    "total_tokens": 1502,
+    "model_seconds": 1.94,
+    "tool_seconds": 1.22,
+    "total_seconds": 2.55,
+    "events": [
+      {
+        "type": "model",
+        "seconds": 0.6,
+        "prompt_tokens": 335,
+        "completion_tokens": 25
+      },
+      {
+        "type": "step",
+        "name": "planner",
+        "seconds": 0.6
+      },
+      {
+        "type": "model",
+        "seconds": 0.639,
+        "prompt_tokens": 817,
+        "completion_tokens": 35
+      },
+      {
+        "type": "tool",
+        "name": "search_company_knowledge",
+        "seconds": 1.215,
+        "args": {
+          "query": "What is our company's annual leave policy?"
+        }
+      },
+      {
+        "type": "step",
+        "name": "executor",
+        "seconds": 1.215
+      },
+      {
+        "type": "model",
+        "seconds": 0.701,
+        "prompt_tokens": 254,
+        "completion_tokens": 36
+      },
+      {
+        "type": "step",
+        "name": "writer",
+        "seconds": 0.701
+      }
+    ],
+    "trace": [
+      "plan (llm): [{\"tool\": \"search_company_knowledge\", \"args\": {\"query\": \"What is our company's annual leave policy?\"}}]",
+      "ran search_company_knowledge in 1.2s",
+      "number check passed"
+    ]
+  },
+  {
+    "n": 2,
+    "request": "How much money did we spend this month?",
+    "plan_source": "llm",
+    "plan": [
+      "get_financial_summary"
+    ],
+    "answer_source": "llm",
+    "answer": "The company spent \u20ac123,408.65 this month.",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "prompt_tokens": 793,
+    "completion_tokens": 36,
+    "total_tokens": 829,
+    "model_seconds": 0.77,
+    "tool_seconds": 0.07,
+    "total_seconds": 0.85,
+    "events": [
+      {
+        "type": "model",
+        "seconds": 0.433,
+        "prompt_tokens": 335,
+        "completion_tokens": 23
+      },
+      {
+        "type": "step",
+        "name": "planner",
+        "seconds": 0.434
+      },
+      {
+        "type": "tool",
+        "name": "get_financial_summary",
+        "seconds": 0.067,
+        "args": {
+          "period": "monthly"
+        }
+      },
+      {
+        "type": "step",
+        "name": "executor",
+        "seconds": 0.067
+      },
+      {
+        "type": "model",
+        "seconds": 0.341,
+        "prompt_tokens": 458,
+        "completion_tokens": 13
+      },
+      {
+        "type": "step",
+        "name": "writer",
+        "seconds": 0.341
+      }
+    ],
+    "trace": [
+      "plan (llm): [{\"tool\": \"get_financial_summary\", \"args\": {\"period\": \"monthly\"}}]",
+      "ran get_financial_summary in 0.1s",
+      "number check passed"
+    ]
+  },
+  {
+    "n": 3,
+    "request": "Find unused subscriptions, analyse their costs and recommend which ones we should cancel.",
+    "plan_source": "llm",
+    "plan": [
+      "get_subscription_usage",
+      "get_financial_summary"
+    ],
+    "answer_source": "llm",
+    "answer": "**Unused Subscriptions Analysis**\n\nBased on the tool results, the following unused subscriptions were found:\n\n* Postman (cost_eur: 98.0, flagged_unused: true)\n* Sentry (cost_eur: 26.0, flagged_unused: true)\n* Datadog (cost_eur: 120.0, flagged_unused: true)\n* Zoom (cost_eur: 97.93, flagged_unused: true)\n\n**Total Cost of Unused Subscriptions**\n\nThe total cost of these unused subscriptions is \u20ac341.93 per month.\n\n**Recommended Action**\n\nCanceling these unused subscriptions could result in a monthly savings of \u20ac341.93.",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "prompt_tokens": 1037,
+    "completion_tokens": 182,
+    "total_tokens": 1219,
+    "model_seconds": 2.63,
+    "tool_seconds": 0.55,
+    "total_seconds": 3.19,
+    "events": [
+      {
+        "type": "model",
+        "seconds": 0.806,
+        "prompt_tokens": 341,
+        "completion_tokens": 47
+      },
+      {
+        "type": "step",
+        "name": "planner",
+        "seconds": 0.807
+      },
+      {
+        "type": "tool",
+        "name": "get_subscription_usage",
+        "seconds": 0.536,
+        "args": {
+          "time_period": "monthly",
+          "unused_only": true
+        }
+      },
+      {
+        "type": "tool",
+        "name": "get_financial_summary",
+        "seconds": 0.013,
+        "args": {
+          "period": "monthly"
+        }
+      },
+      {
+        "type": "step",
+        "name": "executor",
+        "seconds": 0.549
+      },
+      {
+        "type": "model",
+        "seconds": 1.82,
+        "prompt_tokens": 696,
+        "completion_tokens": 135
+      },
+      {
+        "type": "step",
+        "name": "writer",
+        "seconds": 1.82
+      }
+    ],
+    "trace": [
+      "plan (llm): [{\"tool\": \"get_subscription_usage\", \"args\": {\"time_period\": \"monthly\", \"unused_only\": true}}, {\"tool\": \"get_financial_summary\", \"args\": {\"period\": \"monthly\"}}]",
+      "ran get_subscription_usage in 0.5s",
+      "ran get_financial_summary in 0.0s",
+      "number check passed"
+    ]
+  },
+  {
+    "n": 4,
+    "request": "Prepare a monthly business performance report using our financial data and project updates.",
+    "plan_source": "llm",
+    "plan": [
+      "get_financial_summary",
+      "get_project_tasks"
+    ],
+    "answer_source": "llm",
+    "answer": "**Monthly Business Performance Report**\n\n**Financial Summary:**\n\n* Period: October 2026\n* Income (EUR): 95,000.00\n* Expenses (EUR): 123,408.65\n* Net (EUR): -28,408.65\n* Top Expense Categories:\n\t+ Payroll: 58,208.00 EUR\n\t+ Taxes: 22,500.00 EUR\n\t+ Payroll Taxes: 17,120.00 EUR\n\t+ Contractors: 10,500.00 EUR\n\t+ Rent: 3,800.00 EUR\n\n**Biggest Cost Increases:**\n\n* Taxes: 22,500.00 EUR (from 0.00 EUR in previous period)\n* Contractors: 4,800.00 EUR (from 5,700.00 EUR in previous period)\n* Training: 750.00 EUR (from 0.00 EUR in previous period)\n\n**Project Tasks:**\n\n* Total Tasks: 250\n* Tasks by Project:\n\t+ ShopFlow Web: 92\n\t+ FitTrack Mobile: 69\n\t+ LogiDash: 50\n\t+ Internal Tools: 39\n* Tasks by Status:\n\t+ Done: 167\n\t+ Todo: 31\n\t+ Blocked: 29\n\t+ In Progress: 23",
+    "model_calls": 2,
+    "tool_calls": 2,
+    "prompt_tokens": 1670,
+    "completion_tokens": 320,
+    "total_tokens": 1990,
+    "model_seconds": 5.82,
+    "tool_seconds": 0.05,
+    "total_seconds": 5.89,
+    "events": [
+      {
+        "type": "model",
+        "seconds": 0.786,
+        "prompt_tokens": 340,
+        "completion_tokens": 41
+      },
+      {
+        "type": "step",
+        "name": "planner",
+        "seconds": 0.787
+      },
+      {
+        "type": "tool",
+        "name": "get_financial_summary",
+        "seconds": 0.02,
+        "args": {
+          "period": "monthly"
+        }
+      },
+      {
+        "type": "tool",
+        "name": "get_project_tasks",
+        "seconds": 0.032,
+        "args": {
+          "status": "all"
+        }
+      },
+      {
+        "type": "step",
+        "name": "executor",
+        "seconds": 0.053
+      },
+      {
+        "type": "model",
+        "seconds": 5.038,
+        "prompt_tokens": 1330,
+        "completion_tokens": 279
+      },
+      {
+        "type": "step",
+        "name": "writer",
+        "seconds": 5.038
+      }
+    ],
+    "trace": [
+      "plan (llm): [{\"tool\": \"get_financial_summary\", \"args\": {\"period\": \"monthly\"}}, {\"tool\": \"get_project_tasks\", \"args\": {\"status\": \"all\"}}]",
+      "ran get_financial_summary in 0.0s",
+      "ran get_project_tasks in 0.0s",
+      "number check passed"
+    ]
+  },
+  {
+    "n": 5,
+    "request": "Check our project updates, identify delayed tasks and suggest what we should do next.",
+    "plan_source": "llm",
+    "plan": [
+      "get_project_tasks"
+    ],
+    "answer_source": "llm",
+    "answer": "**Delayed Tasks:**\n\n1. **NX-173** (FitTrack Mobile): \"Fix missing validation in workout tracker\" (due: 2026-01-31, days late: 273)\n2. **NX-032** (ShopFlow Web): \"Fix timeout in checkout\" (due: 2026-06-18, days late: 135)\n3. **NX-146** (ShopFlow Web): \"Add email digest to order API\" (due: 2026-09-25, days late: 36)\n4. **NX-192** (FitTrack Mobile): \"Add bulk edit to sync service\" (due: 2025-11-24, days late: 341)\n5. **NX-164** (LogiDash): \"Add export to CSV to route map\" (due: 2025-12-07, days late: 328)\n6. **NX-056** (FitTrack Mobile): \"Fix layout glitch in push notifications\" (due: 2025-12-12, days late: 323)\n7. **NX-227** (FitTrack Mobile): \"Add audit trail to push notifications\" (due: 2025-12-15, days late: 320)\n8. **NX-124** (ShopFlow Web): \"Add dark mode to admin panel\" (due: 2025-12-16, days late: 319)\n9. **NX-163** (FitTrack Mobile): \"Add export to CSV to profile\" (due: 2025-12-20, days late: 315)\n\n**Next Steps:**\n\n1. Review and prioritize the delayed tasks.\n2. Identify the dependencies and blockers for each task.\n3. Create a plan to complete the delayed tasks and mitigate further delays.",
+    "model_calls": 2,
+    "tool_calls": 1,
+    "prompt_tokens": 1388,
+    "completion_tokens": 401,
+    "total_tokens": 1789,
+    "model_seconds": 7.05,
+    "tool_seconds": 0.01,
+    "total_seconds": 7.07,
+    "events": [
+      {
+        "type": "model",
+        "seconds": 0.507,
+        "prompt_tokens": 342,
+        "completion_tokens": 23
+      },
+      {
+        "type": "step",
+        "name": "planner",
+        "seconds": 0.507
+      },
+      {
+        "type": "tool",
+        "name": "get_project_tasks",
+        "seconds": 0.01,
+        "args": {
+          "status": "overdue"
+        }
+      },
+      {
+        "type": "step",
+        "name": "executor",
+        "seconds": 0.01
+      },
+      {
+        "type": "model",
+        "seconds": 6.543,
+        "prompt_tokens": 1046,
+        "completion_tokens": 378
+      },
+      {
+        "type": "step",
+        "name": "writer",
+        "seconds": 6.543
+      }
+    ],
+    "trace": [
+      "plan (llm): [{\"tool\": \"get_project_tasks\", \"args\": {\"status\": \"overdue\"}}]",
+      "ran get_project_tasks in 0.0s",
+      "number check passed"
+    ]
+  }
+]
