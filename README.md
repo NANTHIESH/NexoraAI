@@ -55,6 +55,7 @@ python -m venv .venv
 pip install -r requirements.txt
 pip install -e .
 python -m scripts.setup_models      # checks Ollama, pulls llama3.2:3b, downloads the embedding and reranker models
+Copy-Item .env.example .env         # then set NEXORA_DEMO_PASSWORD in .env
 ```
 
 **macOS / Linux**
@@ -63,6 +64,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
 python -m scripts.setup_models
+cp .env.example .env    # then set NEXORA_DEMO_PASSWORD in .env
 ```
 
 Optional voice: `pip install -r requirements-voice.txt` (offline text-to-speech and speech-to-text).
@@ -99,7 +101,7 @@ Use either front end; both talk to the same API. Without `make`, run `cd web && 
 | `make smoke` | `python -m scripts.smoke_test` (API must be running) |
 | ask from the terminal | `python -m nexora.rag.generator "How many vacation days do I get?"` (add `--no-docs` for the baseline) |
 
-**Logging in and registering.** The React app has separate `/login` and `/register` pages. Log in with an email or an employee ID (for example `E001`). All synthetic users share the demo password in `config.yaml` (`auth.demo_password`, stored bcrypt-hashed). Anyone can also create an account with `POST /register` (name, email, password of at least 8 characters); new accounts always get the least-privileged `employee` role, and the role cannot be chosen in the request. Registered accounts live in the same tables as the synthetic employees, so `make load` removes them. Tokens are signed with a secret generated at API start, so restarting the API logs everyone out; set `NEXORA_SECRET` in `.env` to keep sessions across restarts. In the Streamlit app, use the Log in / Register tabs on its start page.
+**Logging in and registering.** The React app has separate `/login` and `/register` pages. Log in with an email or an employee ID (for example `E001`). All synthetic users share one demo password that you choose: set `NEXORA_DEMO_PASSWORD` in `.env` before running `python -m scripts.load_db` (it is stored bcrypt-hashed; no password is kept in the repository). Anyone can also create an account with `POST /register` (name, email, password of at least 8 characters); new accounts always get the least-privileged `employee` role, and the role cannot be chosen in the request. Registered accounts live in the same tables as the synthetic employees, so `make load` removes them. Tokens are signed with a secret generated at API start, so restarting the API logs everyone out; set `NEXORA_SECRET` in `.env` to keep sessions across restarts. In the Streamlit app, use the Log in / Register tabs on its start page.
 
 **React app features.** Chat with citations, feedback, typing animation and the extractive-mode banner; read-aloud and voice input (needs `requirements-voice.txt` and microphone permission in the browser); a dashboard with spending, net-result, subscription cost-versus-usage and task charts, data tables, anomalies and confirmable recommendations. The dev server forwards `/api` to the backend at `http://localhost:8000`; to use another backend run `NEXORA_API_URL=http://host:port npm run dev`. A production deployment needs the API and the built app (`npm run build`, output in `web/dist`) behind one reverse proxy, or CORS enabled on the API.
 

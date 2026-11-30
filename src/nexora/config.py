@@ -16,6 +16,7 @@ _ENV_OVERRIDES: dict[str, tuple[str, ...]] = {
     "NEXORA_SEED": ("seed",),
     "NEXORA_LLM_MODEL": ("llm", "model"),
     "NEXORA_OLLAMA_URL": ("llm", "base_url"),
+    "NEXORA_DEMO_PASSWORD": ("auth", "demo_password"),
 }
 
 

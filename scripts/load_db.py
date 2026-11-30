@@ -27,6 +27,8 @@ TABLES = {  # table -> csv file; load order does not matter (no foreign keys bet
 def load_db(cfg: Config | None = None) -> dict[str, int]:
     """Load every CSV into its table and return row counts."""
     cfg = cfg or load_config()
+    if not cfg.auth.demo_password:
+        raise ValueError("Set NEXORA_DEMO_PASSWORD in .env (any password for the demo accounts).")
     folder = cfg.path("generated")
     missing = [f for f in TABLES.values() if not (folder / f).exists()]
     if missing:
@@ -52,7 +54,7 @@ def main() -> int:
     """CLI entry point."""
     try:
         counts = load_db()
-    except FileNotFoundError as exc:
+    except (FileNotFoundError, ValueError) as exc:
         print(exc, file=sys.stderr)
         return 1
     print("Loaded:", ", ".join(f"{t}={n}" for t, n in counts.items()))

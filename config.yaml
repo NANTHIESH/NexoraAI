@@ -62,7 +62,7 @@ voice:
   stt_model: tiny
 
 auth:
-  demo_password: nexora-demo   # demo only: every synthetic user gets this password (bcrypt-hashed)
+  demo_password: ""           # set NEXORA_DEMO_PASSWORD in .env (never commit a password)
   bcrypt_rounds: 10
   token_ttl_minutes: 480
 
