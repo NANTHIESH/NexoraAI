@@ -107,8 +107,8 @@ def parse_months(question: str, months: list[str]) -> tuple[list[str], str] | No
     return None
 
 
-def requested_month_end(question: str, months: list[str]) -> date | None:
-    """Last day of the single month the question names ("September 2026", "2026-09"), or ``None`` if it names none.
+def requested_month(question: str, months: list[str]) -> str | None:
+    """The single month (``YYYY-MM``) the question names ("September 2026", "2026-09"), or ``None`` if it names none.
 
     Used by reports, which would otherwise always show the latest month and ignore what was asked.
     Raises ``ValueError`` (a message for the user) when the month or year is not in the data.
@@ -117,7 +117,13 @@ def requested_month_end(question: str, months: list[str]) -> date | None:
     if not (named or YEAR.search(question)):
         return None
     parsed = parse_months(question, months)
-    return pd.Period(parsed[0][0], "M").end_time.date() if named and parsed else None
+    return parsed[0][0] if named and parsed else None
+
+
+def requested_month_end(question: str, months: list[str]) -> date | None:
+    """Last day of :func:`requested_month`, or ``None``."""
+    month = requested_month(question, months)
+    return pd.Period(month, "M").end_time.date() if month else None
 
 
 def _require(wanted: list[str], months: list[str], label: str) -> tuple[list[str], str]:

@@ -7,11 +7,10 @@ are sent to Langfuse as one trace per request: a span per graph step (`planner`,
 tool (`tool:<name>`) and a generation per model call with its input, output and token usage.
 Reproduce the table: `python -m scripts.trace_requests` (raw data in `evaluation/results/trace_runs*.json`).
 
-> **Status of the Langfuse side:** the tables below were counted by the local tally. The same five requests were then
-> re-run with Langfuse keys configured (`evaluation/results/trace_runs_langfuse.json`: 11 model calls, 7 tool calls,
-> 7,329 tokens, the same counts) and the traces were received by Langfuse Cloud (project "My Project", one
-> `nexora-agent` trace per request). Langfuse SDK v3 silently lost the data on the current cloud, so v5 or newer is
-> required (`requirements.txt`).
+> **Status of the Langfuse side:** the "after" table was recorded with Langfuse keys configured, so the same five
+> runs are also in Langfuse Cloud (project "My Project", one `nexora-agent` trace per request, with a span per step and a
+> generation per model call). The local tally and Langfuse show the same counts. Langfuse SDK v3 silently lost the data on the
+> current cloud, so v5 or newer is required (`requirements.txt`).
 
 ## Before the fix (first run, cold start)
 
@@ -28,12 +27,12 @@ Reproduce the table: `python -m scripts.trace_requests` (raw data in `evaluation
 
 | # | Request | Model calls | Tool calls | Tokens (in / out / total) | Time | Plan | Tools called |
 |---|---|---|---|---|---|---|---|
-| 1 | Annual leave policy | 3 | 1 | 1,406 / 96 / 1,502 | 2.55 s | llm | search_company_knowledge |
-| 2 | Money spent this month | 2 | 1 | 793 / 36 / 829 | 0.85 s | llm | get_financial_summary |
-| 3 | Unused subscriptions + recommendation | 2 | 2 | 1,037 / 182 / 1,219 | 3.19 s | llm | get_subscription_usage, get_financial_summary |
-| 4 | Monthly performance report | 2 | 2 | 1,670 / 320 / 1,990 | 5.89 s | llm | get_financial_summary, get_project_tasks |
-| 5 | Delayed tasks + next steps | 2 | 1 | 1,388 / 401 / 1,789 | 7.07 s | llm | get_project_tasks |
-| | **Total** | **11** | **7** | **7,329** | **19.6 s** | | |
+| 1 | Annual leave policy | 3 | 1 | 1,472 / 84 / 1,556 | 2.03 s | llm | search_company_knowledge |
+| 2 | Money spent this month | 2 | 1 | 1,004 / 51 / 1,055 | 0.68 s | llm | get_financial_summary |
+| 3 | Unused subscriptions + recommendation | 2 | 1 | 808 / 170 / 978 | 2.03 s | llm | get_subscription_usage |
+| 4 | Monthly performance report | 2 | 2 | 1,881 / 276 / 2,157 | 2.95 s | llm | get_financial_summary, get_project_tasks |
+| 5 | Delayed tasks + next steps | 2 | 1 | 1,454 / 371 / 1,825 | 3.89 s | llm | get_project_tasks |
+| | **Total** | **11** | **6** | **7,571** | **11.6 s** | | |
 
 ## What the traces showed, and what was fixed
 
@@ -61,14 +60,21 @@ planned by the model, fell back to read tools, and the answer never said the rep
 recognised by rules, the write step is added to the plan, it stops at the approval gate (`pending_approval`, nothing is
 written), and code appends a fixed "NOT DONE ... waiting for a person's approval" sentence to the answer.
 
+## Later fixes (after the first version of this file)
+
+- **Wasted step in request 3 (fixed).** The planner added `get_financial_summary` to "analyse their costs", one extra
+  tool call and about 370 more tokens, and the answer never used it. A rule now drops the financial tool from a subscription
+  question that has no money words (`refine_plan`). Request 3 is down to 1 tool call and 978 tokens.
+- **A month or year the data does not have (fixed).** "Report on September 1999" used to return the latest month. The agent now
+  answers such money questions by rules ("I have no data for September 1999..."), with no model call, and a named month that
+  exists ("September 2026") is passed to the financial tool.
+- **A correct number under the wrong label (fixed for cost increases).** Request 4 once wrote "Contractors: 4,800 EUR (from
+  5,700 EUR)" when the data said Contractors rose from 5,700 to 10,500 EUR. The tool now returns a finished sentence for each
+  increase and the writer copies it. The general weakness of the number check remains.
+
 ## Open observations (not fixed)
 
-- **Request 3 calls `get_financial_summary` as well as `get_subscription_usage`** (one extra tool call and about 370 more
-  tokens). The answer does not use it. The planner may be reading "analyse their costs" as a money question. It was
-  not there in the first run; since then the planner prompt gained a report example and the write tool was removed from
-  its catalog. Rewording the example did not remove the extra call, but the cause has not been isolated (removing the
-  example entirely was not tried).
 - **Requests 1 and 2 use 3 and 2 model calls.** Request 1 words the answer twice: `search_company_knowledge` already
   returns a cited answer, then the writer rewrites it. Skipping the writer for knowledge answers would save a call and keep
   the citations exact, but it was left as it is to keep the change small.
-- Request 5 is the slowest (about 6 to 7 s) because it writes the longest answer (about 400 output tokens).
+- Request 5 is the slowest (about 4 s) because it writes the longest answer (about 370 output tokens).

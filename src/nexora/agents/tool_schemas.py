@@ -41,6 +41,8 @@ class FinancialSummaryArgs(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
     period: Period = Field(default="monthly", description="weekly, monthly or yearly.")
+    month: str | None = Field(default=None, pattern=r"^(19|20)\d\d-(0[1-9]|1[0-2])$",
+                              description="One month as YYYY-MM (for example 2026-09). Leave empty for the latest.")
 
 
 class ProjectTasksArgs(BaseModel):

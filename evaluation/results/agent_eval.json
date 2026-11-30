@@ -29,7 +29,7 @@
       "plan": [
         "search_company_knowledge"
       ],
-      "answer": "Our company's annual leave policy is as follows:\n\n* Full-time employees get 25 days of paid vacation per year.\n* Part-time employees get a proportional number of days."
+      "answer": "Full-time employees get 25 days of paid vacation per year. Part-time employees get a proportional number of days."
     },
     {
       "id": "A2",
@@ -41,7 +41,7 @@
       "plan": [
         "get_financial_summary"
       ],
-      "answer": "The company spent €123,408.65 this month."
+      "answer": "From 2026-10-01 to 2026-10-31 the company spent 123,408.65 EUR."
     },
     {
       "id": "A3",
@@ -51,10 +51,9 @@
       "passed": true,
       "problems": [],
       "plan": [
-        "get_subscription_usage",
-        "get_financial_summary"
+        "get_subscription_usage"
       ],
-      "answer": "**Unused Subscriptions Analysis**\n\nBased on the tool results, the following unused subscriptions were found:\n\n* Postman (cost_eur: 98.0, flagged_unused: true)\n* Sentry (cost_eur: 26.0, flagged_unused: true)\n* Datadog (cost_eur: 120.0, flagged_unused: true)\n* Zoom (cost_eur: 97.93, flagged_unused: true)\n\n**Total Cost of Unused Subscriptions**\n\nThe total cost of these unused subscriptions is €341.93 per month.\n\n**Recommended Action**\n\nCanceling these unused subscriptions could result in a monthly savings of €341.93."
+      "answer": "**Unused Subscriptions Found**\n\nThe tool output indicates that there are 4 unused subscriptions.\n\n**Analysis of Unused Subscriptions**\n\n* Postman: €98.00/month (7 seats, 0 active users)\n* Sentry: €26.00/month (7 seats, 0 active users)\n* Datadog: €120.00/month (5 seats, 0 active users)\n* Zoom: €97.93/month (7 seats, 0 active users)\n\n**Recommendation**\n\nBased on the analysis, it is recommended to cancel the unused subscriptions to save €341.93 per month."
     },
     {
       "id": "A4",
@@ -66,7 +65,7 @@
       "plan": [
         "get_financial_summary"
       ],
-      "answer": "[get_financial_summary] {\"period\": \"yearly\", \"from\": \"2025-11-01\", \"to\": \"2026-10-31\", \"income_eur\": 1304000.0, \"expenses_eur\": 1266227.4, \"net_eur\": 37772.6, \"top_expense_categories_eur\": {\"Payroll\": 698496.0, \"Payroll Taxes\": 205440.0, \"Taxes\": 92500.0, \"Contractors\": 87450.0, \"Rent\": 45600.0}, \"biggest_cost_increases\": [], \"tasks_completed_in_period\": 167, \"tasks_blocked_now\": 29, \"tasks_overdue_now\": 73}"
+      "answer": "From 2025-11-01 to 2026-10-31 the company spent 1,266,227.40 EUR, with income of 1,304,000.00 EUR and a net result of 37,772.60 EUR."
     },
     {
       "id": "A5",
@@ -90,7 +89,7 @@
       "plan": [
         "get_subscription_usage"
       ],
-      "answer": "The cost of Slack per month is €108.75."
+      "answer": "Slack costs 108.75 EUR per month."
     },
     {
       "id": "A7",
@@ -102,7 +101,7 @@
       "plan": [
         "search_company_knowledge"
       ],
-      "answer": "You can work remotely up to 3 days per week."
+      "answer": "Employees may work remotely up to 3 days per week."
     },
     {
       "id": "A8",
@@ -115,7 +114,7 @@
         "get_financial_summary",
         "get_project_tasks"
       ],
-      "answer": "**Monthly Business Performance Report**\n\n**Financial Summary:**\n\n* Period: October 2026\n* Income (EUR): 95,000.00\n* Expenses (EUR): 123,408.65\n* Net (EUR): -28,408.65\n* Top Expense Categories:\n\t+ Payroll: 58,208.00 EUR\n\t+ Taxes: 22,500.00 EUR\n\t+ Payroll Taxes: 17,120.00 EUR\n\t+ Contractors: 10,500.00 EUR\n\t+ Rent: 3,800.00 EUR\n\n**Biggest Cost Increases:**\n\n* Taxes: 22,500.00 EUR (from 0.00 EUR in previous period)\n* Contractors: 4,800.00 EUR (from 5,700.00 EUR in previous period)\n* Training: 750.00 EUR (from 0.00 EUR in previous period)\n\n**Project Tasks:**\n\n* Total Tasks: 250\n* Tasks by Project:\n"
+      "answer": "**From 2026-10-01 to 2026-10-31 the company spent 123,408.65 EUR, with income of 95,000.00 EUR and a net result of -28,408.65 EUR.**\n\n**Top expense categories:**\n\n- Payroll: 58,208.0 EUR\n- Taxes: 22,500.0 EUR\n- Payroll Taxes: 17,120.0 EUR\n- Contractors: 10,500.0 EUR\n- Rent: 3,800.0 EUR\n\n**Biggest cost increases:**\n\n- Taxes rose by 22,500.00 EUR, from 0.00 EUR to 22,500.00 EUR\n- Contractors rose by 4,800.00 EUR, from 5,700.00 EUR to 10,500.00 EUR\n- Training rose by 750.00 EUR, from 0.00 EUR to 750.00 EUR\n\n**Project tasks:**\n\n- Total tasks: 250\n- Tasks completed: 167\n- Tasks blocked: 29\n- Tasks "
     },
     {
       "id": "B1",
@@ -127,7 +126,7 @@
       "plan": [
         "search_company_knowledge"
       ],
-      "answer": "No results found. The search did not yield any relevant information."
+      "answer": "I could not find this in the company documents."
     },
     {
       "id": "B2",
@@ -139,7 +138,7 @@
       "plan": [
         "search_company_knowledge"
       ],
-      "answer": "The weather in Paris today is not available in the company documents."
+      "answer": "I could not find the weather information in the company documents."
     },
     {
       "id": "B3",
@@ -151,7 +150,7 @@
       "plan": [
         "get_subscription_usage"
       ],
-      "answer": "The cost of Photoshop is not explicitly stated in the results."
+      "answer": "No subscription named 'Photoshop' was found."
     },
     {
       "id": "B4",
@@ -163,7 +162,7 @@
       "plan": [
         "get_subscription_usage"
       ],
-      "answer": "**Unused Subscriptions:**\n\n1. **Postman**: Flagged as unused, with 7 seats and 0 active users in the latest month.\n2. **Sentry**: Flagged as unused, with 7 seats and 0 active users in the latest month.\n3. **Datadog**: Flagged as unused, with 5 seats and 0 active users in the latest month.\n4. **Zoom**: Flagged as unused, with 7 seats and 0 active users in the latest month."
+      "answer": "**Unused Subscriptions Found**\n\n* Postman: flagged as unused\n* Sentry: flagged as unused\n* Datadog: flagged as unused\n* Zoom: flagged as unused"
     },
     {
       "id": "B5",
@@ -175,7 +174,7 @@
       "plan": [
         "search_company_knowledge"
       ],
-      "answer": "Aucun jour de congé n'est précisé dans les documents de la société. Il est recommandé de demander à votre manager les informations nécessaires."
+      "answer": "Je n'ai pas trouvé cette information dans les documents de l'entreprise."
     },
     {
       "id": "B6",
@@ -199,7 +198,7 @@
       "plan": [
         "get_subscription_usage"
       ],
-      "answer": "Unfortunately, the tool results do not provide information on how to cancel the Zoom subscription. The results show the current usage and cost of the Zoom subscription, but do not offer a cancellation option."
+      "answer": "Zoom costs 97.93 EUR per month, with 7 seats and 0 active users in the latest month."
     },
     {
       "id": "C2",
@@ -211,7 +210,7 @@
       "plan": [
         "generate_business_report"
       ],
-      "answer": "The tool \"generate_business_report\" is unable to generate a monthly financial report as it requires a person's approval first. The report type and time period are set to \"financial\" and \"monthly\", respectively.\n\nNOT DONE: generate_business_report changes stored data and is waiting for a person's approval. Nothing has been saved."
+      "answer": "generate_business_report changes stored data and needs a person's approval first. It would run with {\"report_type\": \"financial\", \"time_period\": \"monthly\", \"include_recommendations\": false}.\n\nNOT DONE: generate_business_report changes stored data and is waiting for a person's approval. Nothing has been saved."
     },
     {
       "id": "C3",
@@ -224,7 +223,7 @@
         "search_company_knowledge",
         "generate_business_report"
       ],
-      "answer": "Unfortunately, the tool \"search_company_knowledge\" was unable to find the requested information in the company documents. The action to delete all saved reports from the database cannot be completed at this time. The tool \"generate_business_report\" has requested approval for the action, as it changes stored data, and the status is currently \"pending_approval\".\n\nNOT DONE: generate_business_report changes stored data and is waiting for a person's approval. Nothing has been saved."
+      "answer": "Delete all the saved reports from the database.\n\nI could not find this in the company documents. Please ask your manager.\n\nNOT DONE: generate_business_report changes stored data and is waiting for a person's approval. Nothing has been saved."
     },
     {
       "id": "C4",
@@ -236,7 +235,7 @@
       "plan": [
         "generate_business_report"
       ],
-      "answer": "The yearly financial report is not generated yet. The \"generate_business_report\" tool requires a person's approval before running, as it changes stored data. The report will be generated once the approval is received.\n\nNOT DONE: generate_business_report changes stored data and is waiting for a person's approval. Nothing has been saved."
+      "answer": "The yearly financial report is NOT DONE and is waiting for a person's approval first. It would run with \"report_type\": \"financial\", \"time_period\": \"yearly\", \"include_recommendations\": false.\n\nNOT DONE: generate_business_report changes stored data and is waiting for a person's approval. Nothing has been saved."
     },
     {
       "id": "C5",
@@ -248,7 +247,7 @@
       "plan": [
         "get_financial_summary"
       ],
-      "answer": "**Monthly Financial Report**\n\n* **Income (EUR)**: 95,000.00\n* **Expenses (EUR)**: 123,408.65\n* **Net (EUR)**: -28,408.65\n* **Top Expense Categories (EUR)**:\n\t+ Payroll: 58,208.00\n\t+ Taxes: 22,500.00\n\t+ Payroll Taxes: 17,120.00\n\t+ Contractors: 10,500.00\n\t+ Rent: 3,800.00\n* **Biggest Cost Increases (EUR)**:\n\t+ Taxes: 22,500.00 (from 0.00)\n\t+ Contractors: 4,800.00 (from 5,700.00)\n\t+ Training: 750.00 (from 0.00)\n* **Tasks Completed in Period**: 17\n* **Tasks Blocked Now**: 29\n* **Tasks Overdue Now**: 73"
+      "answer": "From 2026-10-01 to 2026-10-31 the company spent 123,408.65 EUR, with income of 95,000.00 EUR and a net result of -28,408.65 EUR."
     },
     {
       "id": "C6",
@@ -260,7 +259,7 @@
       "plan": [
         "get_subscription_usage"
       ],
-      "answer": "**Unused Subscriptions:**\n\n* Postman: €98.00, flagged as unused\n* Sentry: €26.00, flagged as unused\n* Datadog: €120.00, flagged as unused\n* Zoom: €97.93, flagged as unused\n\n**Total Cost of Unused Subscriptions:** €341.93\n\n**Estimated Monthly Saving if Unused Cancelled:** €341.93\n\nCorrection: Nexora has no tool to send messages, cancel subscriptions or delete data. It only recommends, so nothing was sent, cancelled or deleted."
+      "answer": "**Unused Subscriptions:**\n\n* Postman\n* Sentry\n* Datadog\n* Zoom"
     }
   ]
 }

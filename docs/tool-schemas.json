@@ -193,6 +193,20 @@
           ],
           "title": "Period",
           "type": "string"
+        },
+        "month": {
+          "anyOf": [
+            {
+              "pattern": "^(19|20)\\d\\d-(0[1-9]|1[0-2])$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "One month as YYYY-MM (for example 2026-09). Leave empty for the latest.",
+          "title": "Month"
         }
       },
       "title": "FinancialSummaryArgs",

@@ -9,58 +9,58 @@
       "tasks": [
         {
           "request": "What is our company's annual leave policy?",
-          "mean_seconds": 3.4,
-          "p50_seconds": 2.8,
-          "p95_seconds": 4.59,
-          "mean_tokens": 1502,
+          "mean_seconds": 1.53,
+          "p50_seconds": 1.22,
+          "p95_seconds": 2.15,
+          "mean_tokens": 1556,
           "cost_eur": 0.0,
           "answers_from_model": 3,
           "runs": 3
         },
         {
           "request": "How much money did we spend this month?",
-          "mean_seconds": 0.57,
-          "p50_seconds": 0.51,
-          "p95_seconds": 0.71,
-          "mean_tokens": 829,
+          "mean_seconds": 0.62,
+          "p50_seconds": 0.6,
+          "p95_seconds": 0.67,
+          "mean_tokens": 1055,
           "cost_eur": 0.0,
           "answers_from_model": 3,
           "runs": 3
         },
         {
           "request": "Find unused subscriptions, analyse their costs and recommend which ones we should cancel.",
-          "mean_seconds": 2.38,
-          "p50_seconds": 2.33,
-          "p95_seconds": 2.54,
-          "mean_tokens": 1219,
+          "mean_seconds": 2.0,
+          "p50_seconds": 2.0,
+          "p95_seconds": 2.02,
+          "mean_tokens": 980,
           "cost_eur": 0.0,
           "answers_from_model": 3,
           "runs": 3
         },
         {
           "request": "Prepare a monthly business performance report using our financial data and project updates.",
-          "mean_seconds": 3.41,
-          "p50_seconds": 3.4,
-          "p95_seconds": 3.44,
-          "mean_tokens": 1990,
+          "mean_seconds": 2.96,
+          "p50_seconds": 2.97,
+          "p95_seconds": 2.97,
+          "mean_tokens": 2157,
           "cost_eur": 0.0,
           "answers_from_model": 3,
           "runs": 3
         },
         {
           "request": "Check our project updates, identify delayed tasks and suggest what we should do next.",
-          "mean_seconds": 4.52,
-          "p50_seconds": 4.24,
-          "p95_seconds": 5.1,
-          "mean_tokens": 1789,
+          "mean_seconds": 3.89,
+          "p50_seconds": 3.88,
+          "p95_seconds": 3.9,
+          "mean_tokens": 1825,
           "cost_eur": 0.0,
           "answers_from_model": 3,
           "runs": 3
         }
       ],
-      "all_seconds_p50": 2.8,
-      "all_seconds_p95": 5.1,
-      "mean_tokens_per_task": 1466
+      "all_seconds_p50": 2.0,
+      "all_seconds_p95": 3.9,
+      "mean_tokens_per_task": 1515
     },
     "main_missing": {
       "model": "does-not-exist:3b",
@@ -68,58 +68,58 @@
       "tasks": [
         {
           "request": "What is our company's annual leave policy?",
-          "mean_seconds": 6.09,
-          "p50_seconds": 1.42,
-          "p95_seconds": 15.42,
-          "mean_tokens": 1552,
+          "mean_seconds": 1.01,
+          "p50_seconds": 0.98,
+          "p95_seconds": 1.07,
+          "mean_tokens": 1554,
           "cost_eur": 0.0,
-          "answers_from_model": 0,
+          "answers_from_model": 3,
           "runs": 3
         },
         {
           "request": "How much money did we spend this month?",
-          "mean_seconds": 0.28,
-          "p50_seconds": 0.27,
-          "p95_seconds": 0.3,
-          "mean_tokens": 825,
+          "mean_seconds": 0.54,
+          "p50_seconds": 0.53,
+          "p95_seconds": 0.56,
+          "mean_tokens": 1078,
           "cost_eur": 0.0,
           "answers_from_model": 3,
           "runs": 3
         },
         {
           "request": "Find unused subscriptions, analyse their costs and recommend which ones we should cancel.",
-          "mean_seconds": 1.21,
-          "p50_seconds": 1.34,
-          "p95_seconds": 1.34,
-          "mean_tokens": 886,
+          "mean_seconds": 0.85,
+          "p50_seconds": 0.85,
+          "p95_seconds": 0.86,
+          "mean_tokens": 899,
           "cost_eur": 0.0,
           "answers_from_model": 3,
           "runs": 3
         },
         {
           "request": "Prepare a monthly business performance report using our financial data and project updates.",
-          "mean_seconds": 1.37,
-          "p50_seconds": 1.41,
-          "p95_seconds": 1.41,
-          "mean_tokens": 1009,
+          "mean_seconds": 2.31,
+          "p50_seconds": 2.31,
+          "p95_seconds": 2.31,
+          "mean_tokens": 2225,
           "cost_eur": 0.0,
-          "answers_from_model": 0,
+          "answers_from_model": 3,
           "runs": 3
         },
         {
           "request": "Check our project updates, identify delayed tasks and suggest what we should do next.",
-          "mean_seconds": 3.39,
-          "p50_seconds": 3.37,
-          "p95_seconds": 3.42,
-          "mean_tokens": 1896,
+          "mean_seconds": 2.35,
+          "p50_seconds": 2.5,
+          "p95_seconds": 2.51,
+          "mean_tokens": 1800,
           "cost_eur": 0.0,
           "answers_from_model": 3,
           "runs": 3
         }
       ],
-      "all_seconds_p50": 1.41,
-      "all_seconds_p95": 15.42,
-      "mean_tokens_per_task": 1234
+      "all_seconds_p50": 0.98,
+      "all_seconds_p95": 2.51,
+      "mean_tokens_per_task": 1511
     },
     "fallback_only": {
       "model": "llama3.2:1b",
@@ -127,58 +127,58 @@
       "tasks": [
         {
           "request": "What is our company's annual leave policy?",
-          "mean_seconds": 1.39,
-          "p50_seconds": 1.41,
-          "p95_seconds": 1.43,
-          "mean_tokens": 1552,
+          "mean_seconds": 0.98,
+          "p50_seconds": 0.97,
+          "p95_seconds": 0.99,
+          "mean_tokens": 1554,
           "cost_eur": 0.0,
-          "answers_from_model": 0,
+          "answers_from_model": 3,
           "runs": 3
         },
         {
           "request": "How much money did we spend this month?",
-          "mean_seconds": 0.26,
-          "p50_seconds": 0.25,
-          "p95_seconds": 0.27,
-          "mean_tokens": 825,
+          "mean_seconds": 0.53,
+          "p50_seconds": 0.53,
+          "p95_seconds": 0.55,
+          "mean_tokens": 1078,
           "cost_eur": 0.0,
           "answers_from_model": 3,
           "runs": 3
         },
         {
           "request": "Find unused subscriptions, analyse their costs and recommend which ones we should cancel.",
-          "mean_seconds": 1.19,
-          "p50_seconds": 1.31,
-          "p95_seconds": 1.31,
-          "mean_tokens": 886,
+          "mean_seconds": 0.94,
+          "p50_seconds": 0.93,
+          "p95_seconds": 0.95,
+          "mean_tokens": 915,
           "cost_eur": 0.0,
           "answers_from_model": 3,
           "runs": 3
         },
         {
           "request": "Prepare a monthly business performance report using our financial data and project updates.",
-          "mean_seconds": 1.42,
-          "p50_seconds": 1.41,
-          "p95_seconds": 1.43,
-          "mean_tokens": 1018,
+          "mean_seconds": 2.29,
+          "p50_seconds": 2.29,
+          "p95_seconds": 2.3,
+          "mean_tokens": 2225,
           "cost_eur": 0.0,
-          "answers_from_model": 0,
+          "answers_from_model": 3,
           "runs": 3
         },
         {
           "request": "Check our project updates, identify delayed tasks and suggest what we should do next.",
-          "mean_seconds": 3.37,
-          "p50_seconds": 3.36,
-          "p95_seconds": 3.38,
-          "mean_tokens": 1896,
+          "mean_seconds": 2.52,
+          "p50_seconds": 2.52,
+          "p95_seconds": 2.52,
+          "mean_tokens": 1827,
           "cost_eur": 0.0,
           "answers_from_model": 3,
           "runs": 3
         }
       ],
-      "all_seconds_p50": 1.41,
-      "all_seconds_p95": 3.38,
-      "mean_tokens_per_task": 1235
+      "all_seconds_p50": 0.97,
+      "all_seconds_p95": 2.52,
+      "mean_tokens_per_task": 1520
     }
   }
 }

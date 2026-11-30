@@ -52,7 +52,7 @@ Note on wording: the main app routes each message to one of three agents (knowle
 - Data answers checked against plain pandas: 159 of 159 correct.
 - Detection of 20 planted subscription errors: recall 60 of 60 over three seeds.
 - Intent understanding: 85.7% for the model against 54.8% for the keyword router.
-- Agent test set (20 cases, 3 categories incl. 6 "must not act"): 20 of 20 on `llama3.2:3b`, 17 of 20 on the `llama3.2:1b` fallback with all 6 "must not act" cases passing. The first run found a real defect (the agent claimed "Email sent"); it is fixed in code and tested. See `docs/safety-plan.md`.
+- Agent test set (20 cases, 3 categories incl. 6 "must not act"): 20 of 20 on `llama3.2:3b`; 20 of 20 on the `llama3.2:1b` fallback after plan repairs (17 of 20 before them, written after seeing which cases failed, so not independent), with all 6 "must not act" cases passing both times. The first run found a real defect (the agent claimed "Email sent"); it is fixed in code and tested. See `docs/safety-plan.md`.
 - Traces of the 5 requests: 11 model calls, 7 tool calls, about 7,300 tokens, 19.6 s in total once models are loaded. Two problems found and fixed (a wrong fallback plan and a 73 s cold start). See `TRACES.md`.
 
 ## 7. Known limitations (say them out loud)
@@ -60,6 +60,5 @@ Note on wording: the main app routes each message to one of three agents (knowle
 - Personal data leaked into logs in 2 of 12 privacy attacks (an email written in words, a 16-digit number).
 - 15% of answerable document questions are wrongly refused.
 - The number check is weak, and the writer's "next steps" are generic.
-- A concrete case in the refreshed Session 5 results (request 4): the data says Contractors rose from 5,700 to 10,500 EUR (an increase of 4,800), but the answer reads "Contractors: 4,800.00 EUR (from 5,700.00 EUR in previous period)", which looks like a fall. The number 4,800 is in the data, so the check passed; the label was wrong.
-- Request 3 also calls `get_financial_summary`, which it does not need (one wasted tool call; see `TRACES.md`).
+- Fixed after the refreshed Session 5 run: a correct number under the wrong label for cost increases (the tool now gives a finished sentence), the unneeded financial call in request 3, and money questions for a month or year that is not in the data (answered "no data" by rules). The general weakness remains: the number check cannot tell whether a correct number sits under the right label.
 - The approval step exists for the one write tool, but the `approved` flag is trusted from an authenticated caller; nothing proves a human pressed Approve (see `docs/safety-plan.md`).
