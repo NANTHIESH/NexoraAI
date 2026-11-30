@@ -26,3 +26,6 @@ Settings: change `api_base`, `employee_id` and `request` in the **Config** node.
 
 Start the API from the repository root so it can import the agent: `python -m uvicorn nexora.api.main:app --port 8000`.
 If n8n runs in Docker, use `http://host.docker.internal:8000` as `api_base`.
+
+If Login says "The service refused the connection", use `http://127.0.0.1:8000` (not `localhost`) as `api_base`: n8n resolves
+`localhost` to the IPv6 address `::1`, and the API only listens on the IPv4 address 127.0.0.1.
