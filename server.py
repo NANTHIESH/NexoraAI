@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import logging
 import sys
+from typing import Literal
 
 from mcp.server.fastmcp import FastMCP
 
@@ -28,7 +29,7 @@ PERIOD_MONTHS = {"monthly": 1, "yearly": 12}
 
 
 @mcp.tool()
-def get_subscription_usage(time_period: str, subscription_name: str | None = None,
+def get_subscription_usage(time_period: Literal["monthly", "yearly"], subscription_name: str | None = None,
                            unused_only: bool = False) -> dict:
     """Retrieve software subscription costs, seats and usage, and flag unused ones.
 
