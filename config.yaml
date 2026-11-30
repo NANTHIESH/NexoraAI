@@ -19,6 +19,7 @@ llm:
   provider: ollama
   base_url: http://localhost:11434
   model: llama3.2:3b          # alternative: qwen2.5:7b
+  fallback_model: llama3.2:1b # used once if the main model is missing, times out or returns a server error
   temperature: 0.0
   timeout_seconds: 120
 
