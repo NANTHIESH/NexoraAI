@@ -1,0 +1,391 @@
+[
+  {
+    "name": "search_company_knowledge",
+    "description": "Answer a question about company policy from the company documents, with citations (leave, remote work, expenses, security, deployment, payroll...).",
+    "type": "read",
+    "parameters": {
+      "additionalProperties": false,
+      "description": "Ask the company documents (leave, remote work, expenses, security...).",
+      "properties": {
+        "query": {
+          "description": "The question to look up in the company documents.",
+          "maxLength": 500,
+          "minLength": 3,
+          "title": "Query",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "SearchCompanyKnowledgeArgs",
+      "type": "object"
+    },
+    "output": {
+      "additionalProperties": true,
+      "properties": {
+        "answer": {
+          "title": "Answer",
+          "type": "string"
+        },
+        "refused": {
+          "title": "Refused",
+          "type": "boolean"
+        },
+        "citations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "answer",
+        "refused"
+      ],
+      "title": "KnowledgeOutput",
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_subscription_usage",
+    "description": "Software subscriptions: cost, seats, usage, which are unused, savings if unused ones are cancelled.",
+    "type": "read",
+    "parameters": {
+      "additionalProperties": false,
+      "description": "Software subscriptions: cost, seats, latest usage, unused flags.",
+      "properties": {
+        "time_period": {
+          "default": "monthly",
+          "description": "Period the cost is reported for.",
+          "enum": [
+            "monthly",
+            "yearly"
+          ],
+          "title": "Time Period",
+          "type": "string"
+        },
+        "subscription_name": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "One tool, e.g. 'Slack'. Leave empty for all subscriptions.",
+          "title": "Subscription Name"
+        },
+        "unused_only": {
+          "default": false,
+          "description": "Only subscriptions the detectors flag as unused.",
+          "title": "Unused Only",
+          "type": "boolean"
+        }
+      },
+      "title": "SubscriptionUsageArgs",
+      "type": "object"
+    },
+    "output": {
+      "$defs": {
+        "SubscriptionRow": {
+          "additionalProperties": true,
+          "properties": {
+            "subscription": {
+              "title": "Subscription",
+              "type": "string"
+            },
+            "cost_eur": {
+              "title": "Cost Eur",
+              "type": "number"
+            },
+            "seats": {
+              "title": "Seats",
+              "type": "integer"
+            },
+            "active_users_latest_month": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Active Users Latest Month"
+            },
+            "flagged_unused": {
+              "title": "Flagged Unused",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "subscription",
+            "cost_eur",
+            "seats",
+            "active_users_latest_month",
+            "flagged_unused"
+          ],
+          "title": "SubscriptionRow",
+          "type": "object"
+        }
+      },
+      "additionalProperties": true,
+      "properties": {
+        "time_period": {
+          "enum": [
+            "monthly",
+            "yearly"
+          ],
+          "title": "Time Period",
+          "type": "string"
+        },
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "total_cost_eur": {
+          "title": "Total Cost Eur",
+          "type": "number"
+        },
+        "subscriptions": {
+          "items": {
+            "$ref": "#/$defs/SubscriptionRow"
+          },
+          "title": "Subscriptions",
+          "type": "array"
+        },
+        "estimated_monthly_saving_if_unused_cancelled_eur": {
+          "title": "Estimated Monthly Saving If Unused Cancelled Eur",
+          "type": "number"
+        }
+      },
+      "required": [
+        "time_period",
+        "count",
+        "total_cost_eur",
+        "subscriptions",
+        "estimated_monthly_saving_if_unused_cancelled_eur"
+      ],
+      "title": "SubscriptionUsageOutput",
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_financial_summary",
+    "description": "Money: income, total spending/expenses, net result, top spending categories.",
+    "type": "read",
+    "parameters": {
+      "additionalProperties": false,
+      "description": "Income, expenses and net result for the latest week, month or year of data.",
+      "properties": {
+        "period": {
+          "default": "monthly",
+          "description": "weekly, monthly or yearly.",
+          "enum": [
+            "weekly",
+            "monthly",
+            "yearly"
+          ],
+          "title": "Period",
+          "type": "string"
+        }
+      },
+      "title": "FinancialSummaryArgs",
+      "type": "object"
+    },
+    "output": {
+      "additionalProperties": true,
+      "properties": {
+        "period": {
+          "enum": [
+            "weekly",
+            "monthly",
+            "yearly"
+          ],
+          "title": "Period",
+          "type": "string"
+        },
+        "income_eur": {
+          "title": "Income Eur",
+          "type": "number"
+        },
+        "expenses_eur": {
+          "title": "Expenses Eur",
+          "type": "number"
+        },
+        "net_eur": {
+          "title": "Net Eur",
+          "type": "number"
+        },
+        "top_expense_categories_eur": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Top Expense Categories Eur",
+          "type": "object"
+        }
+      },
+      "required": [
+        "period",
+        "income_eur",
+        "expenses_eur",
+        "net_eur",
+        "top_expense_categories_eur"
+      ],
+      "title": "FinancialSummaryOutput",
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_project_tasks",
+    "description": "Project tasks and updates by status: overdue, blocked, done, in_progress, todo or all.",
+    "type": "read",
+    "parameters": {
+      "additionalProperties": false,
+      "description": "Project tasks filtered by status.",
+      "properties": {
+        "status": {
+          "default": "overdue",
+          "description": "Which tasks to list.",
+          "enum": [
+            "overdue",
+            "blocked",
+            "done",
+            "in_progress",
+            "todo",
+            "all"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "project": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional project name.",
+          "title": "Project"
+        }
+      },
+      "title": "ProjectTasksArgs",
+      "type": "object"
+    },
+    "output": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "tasks": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Tasks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "count",
+        "tasks"
+      ],
+      "title": "ProjectTasksOutput",
+      "type": "object"
+    }
+  },
+  {
+    "name": "generate_business_report",
+    "description": "SAVE a business report to the database. Use only when the user explicitly asks to save or store a report. Requires approval before it runs.",
+    "type": "write",
+    "parameters": {
+      "additionalProperties": false,
+      "description": "Generate AND SAVE a business report (write tool: needs approval).",
+      "properties": {
+        "report_type": {
+          "description": "financial = money only, project = tasks only, business_performance = both.",
+          "enum": [
+            "financial",
+            "project",
+            "business_performance"
+          ],
+          "title": "Report Type",
+          "type": "string"
+        },
+        "time_period": {
+          "description": "weekly, monthly or yearly.",
+          "enum": [
+            "weekly",
+            "monthly",
+            "yearly"
+          ],
+          "title": "Time Period",
+          "type": "string"
+        },
+        "include_recommendations": {
+          "default": false,
+          "description": "Add the subscription savings recommendations.",
+          "title": "Include Recommendations",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "report_type",
+        "time_period"
+      ],
+      "title": "BusinessReportArgs",
+      "type": "object"
+    },
+    "output": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "enum": [
+            "saved",
+            "pending_approval"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "report_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Report Id"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "summary"
+      ],
+      "title": "BusinessReportOutput",
+      "type": "object"
+    }
+  }
+]
