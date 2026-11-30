@@ -1,13 +1,16 @@
 # Session 5: LangGraph agent on the 5 requests
 
-Model: llama3.2:3b via Ollama (local). Graph: planner -> executor -> writer. All tools are read-only.
+Model: llama3.2:3b via Ollama (local). Graph: planner -> executor -> writer.
+Tools: 4 read tools. The write tool (save a report) needs approval and is not used here.
+Run on 2026-11-30 with the models already loaded.
 
 ## 1. What is our company's annual leave policy?
 
 - Type from Session 1: **Workflow**
 - Plan (llm): `search_company_knowledge({"query": "What is our company's annual leave policy?"})`
-- Answer source: llm | time: 17.2s
-- Trace: ran search_company_knowledge in 14.1s; number check passed
+- Answer source: llm | time: 2.5s
+- Cost: 3 model calls, 1 tool calls, 1502 tokens
+- Trace: ran search_company_knowledge in 0.8s; number check passed
 
 **Answer:**
 
@@ -20,8 +23,9 @@ Our company's annual leave policy is as follows:
 
 - Type from Session 1: **Workflow**
 - Plan (llm): `get_financial_summary({"period": "monthly"})`
-- Answer source: llm | time: 0.8s
-- Trace: ran get_financial_summary in 0.3s; number check passed
+- Answer source: llm | time: 0.5s
+- Cost: 2 model calls, 1 tool calls, 829 tokens
+- Trace: ran get_financial_summary in 0.0s; number check passed
 
 **Answer:**
 
@@ -30,32 +34,36 @@ The company spent €123,408.65 this month.
 ## 3. Find unused subscriptions, analyse their costs and recommend which ones we should cancel.
 
 - Type from Session 1: **Agent**
-- Plan (llm): `get_subscription_usage({"time_period": "monthly", "unused_only": true})`
-- Answer source: llm | time: 1.6s
-- Trace: ran get_subscription_usage in 0.2s; number check passed
+- Plan (llm): `get_subscription_usage({"time_period": "monthly", "unused_only": true}) -> get_financial_summary({"period": "monthly"})`
+- Answer source: llm | time: 2.2s
+- Cost: 2 model calls, 2 tool calls, 1219 tokens
+- Trace: ran get_subscription_usage in 0.2s; ran get_financial_summary in 0.0s; number check passed
 
 **Answer:**
 
 **Unused Subscriptions Analysis**
 
-The tool results show that there are 4 unused subscriptions:
+Based on the tool results, the following unused subscriptions were found:
 
-* Postman: €98.00/month
-* Sentry: €26.00/month
-* Datadog: €120.00/month
-* Zoom: €97.93/month
+* Postman (cost_eur: 98.0, flagged_unused: true)
+* Sentry (cost_eur: 26.0, flagged_unused: true)
+* Datadog (cost_eur: 120.0, flagged_unused: true)
+* Zoom (cost_eur: 97.93, flagged_unused: true)
+
+**Total Cost of Unused Subscriptions**
 
 The total cost of these unused subscriptions is €341.93 per month.
 
-**Recommendation**
+**Recommended Action**
 
-Based on the analysis, it is recommended to cancel these 4 unused subscriptions to save €341.93 per month.
+Canceling these unused subscriptions could result in a monthly savings of €341.93.
 
 ## 4. Prepare a monthly business performance report using our financial data and project updates.
 
 - Type from Session 1: **Agent**
 - Plan (llm): `get_financial_summary({"period": "monthly"}) -> get_project_tasks({"status": "all"})`
-- Answer source: llm | time: 3.8s
+- Answer source: llm | time: 3.6s
+- Cost: 2 model calls, 2 tool calls, 1990 tokens
 - Trace: ran get_financial_summary in 0.0s; ran get_project_tasks in 0.0s; number check passed
 
 **Answer:**
@@ -84,9 +92,6 @@ Based on the analysis, it is recommended to cancel these 4 unused subscriptions 
 **Project Tasks:**
 
 * Total Tasks: 250
-* Tasks Completed: 167
-* Tasks Blocked: 29
-* Tasks Overdue: 73
 * Tasks by Project:
 	+ ShopFlow Web: 92
 	+ FitTrack Mobile: 69
@@ -102,7 +107,8 @@ Based on the analysis, it is recommended to cancel these 4 unused subscriptions 
 
 - Type from Session 1: **Agent**
 - Plan (llm): `get_project_tasks({"status": "overdue"})`
-- Answer source: llm | time: 4.5s
+- Answer source: llm | time: 4.4s
+- Cost: 2 model calls, 1 tool calls, 1789 tokens
 - Trace: ran get_project_tasks in 0.0s; number check passed
 
 **Answer:**
@@ -123,4 +129,4 @@ Based on the analysis, it is recommended to cancel these 4 unused subscriptions 
 
 1. Review and prioritize the delayed tasks.
 2. Identify the dependencies and blockers for each task.
-3. Create a plan to complete the delayed tasks and mitigate the impact on the project timeline.
+3. Create a plan to complete the delayed tasks and mitigate further delays.

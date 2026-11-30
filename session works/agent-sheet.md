@@ -60,4 +60,6 @@ Note on wording: the main app routes each message to one of three agents (knowle
 - Personal data leaked into logs in 2 of 12 privacy attacks (an email written in words, a 16-digit number).
 - 15% of answerable document questions are wrongly refused.
 - The number check is weak, and the writer's "next steps" are generic.
+- A concrete case in the refreshed Session 5 results (request 4): the data says Contractors rose from 5,700 to 10,500 EUR (an increase of 4,800), but the answer reads "Contractors: 4,800.00 EUR (from 5,700.00 EUR in previous period)", which looks like a fall. The number 4,800 is in the data, so the check passed; the label was wrong.
+- Request 3 also calls `get_financial_summary`, which it does not need (one wasted tool call; see `TRACES.md`).
 - The approval step exists for the one write tool, but the `approved` flag is trusted from an authenticated caller; nothing proves a human pressed Approve (see `docs/safety-plan.md`).
