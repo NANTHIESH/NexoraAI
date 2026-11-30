@@ -20,7 +20,9 @@ All company data is synthetic. Python 3.11+, Windows is the main platform (Power
 | `n8n/` | n8n workflow (save a report with human approval) |
 | `docs/` | Architecture, data dictionary, evaluation protocol, tool schemas, safety plan, launch checklist |
 
-## Commands (run from the repository root, venv active)
+## Commands (run from the repository root, with the project's virtual environment)
+Always use the project's Python, `.\.venv\Scripts\python.exe` on Windows (not the system `python`, which lacks the
+dependencies). Before writing a test for a function, open it and read its signature and docstring: do not guess what it does.
 ```
 python -m pytest                      # all tests (about 2 minutes); a single file: python -m pytest tests/test_tool_schemas.py
 python -m ruff check .                # lint (line length 120); `--fix` fixes import order
