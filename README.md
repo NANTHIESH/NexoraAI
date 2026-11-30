@@ -447,6 +447,26 @@ Target: 50% less time. Values are entered by the team with `python -m evaluation
 **not measured** (no thumbs up/down feedback yet; target 85%).
 <!-- END:satisfaction -->
 
+## The tool-using agent (course Sessions 1 to 10)
+
+Next to the chat app there is a LangGraph agent that plans tool calls (planner, executor, writer). Its tools are pydantic
+models with a read or write mark; the one write tool (saving a report) never runs without approval.
+
+| What | Where |
+|---|---|
+| Agent sheet, strategy, memory, pitch | `session works/` |
+| Tool schemas (pydantic, exported to JSON) | `src/nexora/agents/tool_schemas.py`, `docs/tool-schemas.json` |
+| MCP server (read-only subscription tool) | `server.py`, `mcp_client_demo.py` |
+| The agent, and the five requests | `agent_langgraph.py`, `python run_requests.py` |
+| Tracing (model calls, tool calls, tokens, time; Langfuse optional) | `src/nexora/observability.py`, `TRACES.md`, `python -m scripts.trace_requests` |
+| n8n workflow with human approval | `n8n/` |
+| Instructions for coding agents | `AGENTS.md` |
+| 20 test cases and the safety plan | `evaluation/agent_test_set.json`, `python -m evaluation.eval_agent`, `docs/safety-plan.md` |
+| Gradio interface, cost and latency, fallback model, launch checklist | `app_gradio.py`, `python -m scripts.measure_production`, `docs/launch-checklist.md` |
+
+Langfuse keys (`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`) go in `.env`, which is never committed. The agent API endpoint
+is `POST /agent/run` (owner and operations manager only).
+
 ## Limitations
 
 - **Synthetic data and small samples.** The documents, the data and the 15 questions were written by the team; 15 questions means one answer moves the score by 6.7 points. Detection scores show consistency with the planted patterns, not accuracy on real bank data.

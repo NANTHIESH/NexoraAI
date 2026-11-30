@@ -23,10 +23,11 @@
 | `get_subscription_usage` | Read | 3 (also exposed as an MCP tool in `server.py`, Session 3) |
 | `get_financial_summary` | Read | 2, 4 |
 | `get_project_tasks` | Read | 4, 5 |
+| `generate_business_report` | **Write** (saves a report; needs approval) | none of the five; used by "save the monthly report" |
 
-No write tool exists yet. Cancelling a subscription is only ever a recommendation; the existing app's "Confirm" button records a decision in the audit log and changes nothing.
+Cancelling a subscription is only ever a recommendation; the existing app's "Confirm" button records a decision in the audit log and changes nothing. The one write tool, `generate_business_report`, never runs without approval: it returns `pending_approval` until a person approves (n8n form or the Gradio Approve button).
 
-**Mismatch to fix before submitting:** the Session 2 file (`Tool use and structured outputs.md`) describes three different tools (`search_company_knowledge`, `get_subscription_usage`, `generate_business_report`). The code has the four above. Either update the Session 2 schemas to match, or say the agent grew from three tools to four.
+The schemas are pydantic models (`src/nexora/agents/tool_schemas.py`) and are exported to `docs/tool-schemas.json`. The Session 2 file now matches the code: three main tools plus two extra read tools.
 
 ## 4. Control strategy and memory (Session 4)
 - **Strategy:** plan-and-execute. A planner writes the tool calls, an executor runs them, a writer words the answer.
@@ -51,10 +52,12 @@ Note on wording: the main app routes each message to one of three agents (knowle
 - Data answers checked against plain pandas: 159 of 159 correct.
 - Detection of 20 planted subscription errors: recall 60 of 60 over three seeds.
 - Intent understanding: 85.7% for the model against 54.8% for the keyword router.
+- Agent test set (20 cases, 3 categories incl. 6 "must not act"): 20 of 20 on `llama3.2:3b`, 17 of 20 on the `llama3.2:1b` fallback with all 6 "must not act" cases passing. The first run found a real defect (the agent claimed "Email sent"); it is fixed in code and tested. See `docs/safety-plan.md`.
+- Traces of the 5 requests: 11 model calls, 7 tool calls, about 7,300 tokens, 19.6 s in total once models are loaded. Two problems found and fixed (a wrong fallback plan and a 73 s cold start). See `TRACES.md`.
 
 ## 7. Known limitations (say them out loud)
 - Paraphrased prompt injections passed the document guard 10 of 10 times; the model obeyed 1 of 10.
 - Personal data leaked into logs in 2 of 12 privacy attacks (an email written in words, a 16-digit number).
 - 15% of answerable document questions are wrongly refused.
 - The number check is weak, and the writer's "next steps" are generic.
-- No real write tool or approval step yet (Session 7).
+- The approval step exists for the one write tool, but the `approved` flag is trusted from an authenticated caller; nothing proves a human pressed Approve (see `docs/safety-plan.md`).
