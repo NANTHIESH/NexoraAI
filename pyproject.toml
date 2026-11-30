@@ -18,6 +18,7 @@ pythonpath = ["src"]
 [tool.ruff]
 line-length = 120
 target-version = "py311"
+extend-exclude = ["notebooks"]  # Colab notebooks use `!pip` and top-level `await`, which are not plain Python
 src = ["src", "scripts", "tests", "app", "evaluation"]
 
 [tool.ruff.lint]

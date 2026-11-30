@@ -14,3 +14,4 @@ data/raw/*
 
 # Office lock files
 ~$*
+mcp_servers.log

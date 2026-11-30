@@ -244,3 +244,31 @@ def test_generic_reports_still_work(client: TestClient) -> None:
 
 def test_the_reference_date_is_end_of_last_month(frames) -> None:
     assert date.fromisoformat(compute_report(frames, "monthly")["end"]) == date(2026, 10, 31)
+
+
+# ------------------------------------------------------------------ a month or year outside the data (bug report)
+@pytest.mark.parametrize("question", [
+    "give me report on 1999 september monthly expsense",   # the exact message that used to show October 2026
+    "give me the monthly report for September 1999",
+    "monthly report for 1999-09",
+    "yearly report 1999",
+    "weekly report 2031",
+    "How much did we spend in September 1999?",
+    "How much did we spend in 1999 september?",
+    "What was our income in March 1999?",
+])
+def test_a_month_or_year_outside_the_data_gets_no_data_not_the_latest_month(client: TestClient, question: str) -> None:
+    body = ask(client, "E002", question)
+    assert "no data" in body["text"].lower() and "2025-11 to 2026-10" in body["text"], body["text"][:200]
+    assert not body.get("report") or "income" not in body["report"], "a report for another month was shown"
+
+
+def test_a_report_for_a_month_in_the_data_is_for_that_month(client: TestClient) -> None:
+    body = ask(client, "E002", "give me the monthly report for September 2026")
+    assert body["report"]["start"] == "2026-09-01" and body["report"]["end"] == "2026-09-30"
+    assert ask(client, "E002", "Give me the monthly report")["report"]["end"] == "2026-10-31"  # unchanged default
+
+
+def test_amounts_that_look_like_years_are_not_treated_as_years(client: TestClient) -> None:
+    body = ask(client, "E002", "How much did we spend on subscriptions above 2000 EUR?")
+    assert "no data for 2000" not in body["text"].lower()

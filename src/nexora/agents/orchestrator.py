@@ -27,7 +27,7 @@ from nexora.agents.lookups import (
 from nexora.agents.memory import load_history, rewrite_question
 from nexora.agents.report import build_report, project_view, template_project_summary
 from nexora.agents.router import Route, keyword_route, route
-from nexora.agents.spending import answer_spending, is_spending_question
+from nexora.agents.spending import answer_spending, is_spending_question, requested_month_end
 from nexora.agents.subscription import analyze_subscriptions
 from nexora.agents.suggestions import follow_ups
 from nexora.agents.tools import format_eur, parse_period
@@ -234,15 +234,19 @@ class Orchestrator:
         if not (REPORT_WORDS.search(question) or PERIOD_WORDS.search(question)):
             return ChatResult("report", "", CAPABILITIES)  # say what is possible instead of an unrelated report
         period = parse_period(question)
+        try:  # "report on September 2026": that month, not always the latest; unknown month or year: say so
+            ref_date = requested_month_end(question, sorted(frames.transactions["month"].unique()))
+        except ValueError as exc:
+            return ChatResult("report", "", str(exc))
         llm = self.llm if self.llm_ready() else None
         if can(user.role, Permission.FINANCE):
-            report = build_report(frames, period, llm=llm)
+            report = build_report(frames, period, ref_date, llm=llm)
             d = report.data
             text = (f"{report.summary}\n\nIncome {format_eur(d['income'])} | Expenses "
                     f"{format_eur(d['expenses'])} | Net {format_eur(d['net'])}")
             return ChatResult("report", "", text, report=d)
         if can(user.role, Permission.PROJECT_REPORTS):
-            data = project_view(build_report(frames, period).data)
+            data = project_view(build_report(frames, period, ref_date).data)
             return ChatResult("report", "", template_project_summary(data), report=data)
         return self._denied(user, "reports")
 

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import date
 from typing import Any
 
 import pandas as pd
@@ -30,8 +31,10 @@ MONTHS = {m: i for i, m in enumerate(
     ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
      "november", "december"], start=1)}
 MONTH_NAME = re.compile(r"\b(" + "|".join(m[:3] + (r"\w*" if len(m) > 3 else "") for m in MONTHS) + r")\b"
-                        r"(?:\s+(20\d\d))?", re.IGNORECASE)
-ISO_MONTH = re.compile(r"\b(20\d\d)-(\d\d)\b")
+                        r"(?:\s+((?:19|20)\d\d))?", re.IGNORECASE)
+ISO_MONTH = re.compile(r"\b((?:19|20)\d\d)-(\d\d)\b")
+# A year anywhere in the sentence ("March 1999", "1999 september"), but not an amount ("above 2000 EUR", "2,000").
+YEAR = re.compile(r"(?<![\d,.€$-])((?:19|20)\d\d)(?![\d-]|,\d|\.\d|\s*(?:eur\b|euros?\b|€|%|k\b))", re.IGNORECASE)
 LAST_MONTH = re.compile(r"\b(last|previous|past|this|current) month\b", re.IGNORECASE)
 WHOLE_YEAR = re.compile(r"\b(year|annual|annually|12 months|twelve months|ytd|overall|in total)\b", re.IGNORECASE)
 QUARTER = re.compile(r"\b(last|past) (quarter|3 months|three months)\b", re.IGNORECASE)
@@ -82,13 +85,17 @@ def parse_months(question: str, months: list[str]) -> tuple[list[str], str] | No
     if iso := ISO_MONTH.search(question):
         wanted = f"{iso.group(1)}-{iso.group(2)}"
         return _require([wanted], months, wanted)
+    stated = YEAR.search(question)
     if match := MONTH_NAME.search(question):
         number = MONTHS[next(m for m in MONTHS if m.startswith(match.group(1).lower()[:3]))]
-        year = match.group(2)
+        year = match.group(2) or (stated.group(1) if stated else None)  # "March 1999" and "1999 march"
         candidates = [m for m in months if int(m[5:]) == number and (not year or m[:4] == year)]
         if not candidates:
-            raise ValueError(f"I have no data for that month. My data covers {months[0]} to {months[-1]}.")
+            what = f"{match.group(1).capitalize()} {year}" if year else "that month"
+            raise ValueError(f"I have no data for {what}. My data covers {months[0]} to {months[-1]}.")
         return [candidates[-1]], candidates[-1]
+    if stated and stated.group(1) not in {m[:4] for m in months}:
+        raise ValueError(f"I have no data for {stated.group(1)}. My data covers {months[0]} to {months[-1]}.")
     if QUARTER.search(question):
         return months[-3:], f"the last 3 months ({months[-3]} to {months[-1]})"
     if HALF_YEAR.search(question):
@@ -98,6 +105,19 @@ def parse_months(question: str, months: list[str]) -> tuple[list[str], str] | No
     if WHOLE_YEAR.search(question):
         return months, f"the last {len(months)} months ({months[0]} to {months[-1]})"
     return None
+
+
+def requested_month_end(question: str, months: list[str]) -> date | None:
+    """Last day of the single month the question names ("September 2026", "2026-09"), or ``None`` if it names none.
+
+    Used by reports, which would otherwise always show the latest month and ignore what was asked.
+    Raises ``ValueError`` (a message for the user) when the month or year is not in the data.
+    """
+    named = ISO_MONTH.search(question) or MONTH_NAME.search(question)
+    if not (named or YEAR.search(question)):
+        return None
+    parsed = parse_months(question, months)
+    return pd.Period(parsed[0][0], "M").end_time.date() if named and parsed else None
 
 
 def _require(wanted: list[str], months: list[str], label: str) -> tuple[list[str], str]:
