@@ -25,6 +25,7 @@ from nexora.agents.report import build_report, compute_report, project_view, tem
 from nexora.agents.subscription import analyze_subscriptions
 from nexora.api.schemas import (
     ActionConfirmation,
+    AgentRunRequest,
     ChatRequest,
     FeedbackRequest,
     LoginRequest,
@@ -276,6 +277,28 @@ def create_app(cfg: Config | None = None, orchestrator: Orchestrator | None = No
                         detail=f"{body.action} {body.tool}: {body.detail or ''}".strip())
         return {"status": "recorded",
                 "note": "Confirmation logged. Nexora does not cancel or change subscriptions itself."}
+
+    @app.post("/agent/run")
+    def agent_run(body: AgentRunRequest, conn: Conn, user: Me) -> dict[str, Any]:
+        """Run the tool-using agent (plan, tools, answer). Write tools stop at ``pending_approval`` unless
+        ``approved`` is true, which a workflow (n8n) sends only after a person approved. Finance roles only."""
+        require(user.role, Permission.FINANCE)
+        try:
+            from agent_langgraph import run as run_agent  # lives next to the API at the repository root
+        except ImportError as exc:
+            raise HTTPException(503, "The agent is not available (run the API from the repository root).") from exc
+        out = run_agent(body.request, approved=body.approved)
+        outputs = [r["output"] for r in out.get("results", []) if isinstance(r["output"], dict)]
+        pending = [r["tool"] for r in out.get("results", [])
+                   if isinstance(r["output"], dict) and r["output"].get("status") == "pending_approval"]
+        saved = next((o["report_id"] for o in outputs if o.get("status") == "saved"), None)
+        audit.log_event(conn, user.employee_id, user.role,
+                        "agent_run_approved" if body.approved else "agent_run", question=body.request,
+                        intent="agent", detail=f"plan={[s['tool'] for s in out['plan']]} pending={pending} "
+                                               f"saved_report={saved}")
+        return {"answer": out["answer"], "answer_source": out["answer_source"],
+                "plan": [s["tool"] for s in out["plan"]], "pending_approval": pending,
+                "saved_report_id": saved, "stats": out.get("stats")}
 
     @app.post("/voice/tts")
     def tts(body: TTSRequest, conn: Conn, user: Me) -> Response:

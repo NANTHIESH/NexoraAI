@@ -311,3 +311,42 @@ def test_chats_are_saved_listed_and_reopened(client: TestClient) -> None:
     assert "mem-a" not in [c["session_id"] for c in client.get("/chats", headers=employee).json()]
     assert client.get("/chats/mem-a", headers=employee).json() == []
     assert client.get("/chats").status_code == 401
+
+
+# ------------------------------------------------------------------ agent endpoint (n8n approval flow)
+def _fake_agent(monkeypatch: pytest.MonkeyPatch) -> list[bool]:
+    import agent_langgraph
+
+    seen: list[bool] = []
+
+    def fake_run(request: str, approved: bool = False) -> dict:
+        seen.append(approved)
+        out = ({"status": "saved", "report_id": 7, "summary": "ok"} if approved
+               else {"status": "pending_approval", "summary": "NOT DONE"})
+        return {"answer": "done", "answer_source": "llm", "plan": [{"tool": "generate_business_report", "args": {}}],
+                "results": [{"tool": "generate_business_report", "args": {}, "output": out}], "stats": {}}
+
+    monkeypatch.setattr(agent_langgraph, "run", fake_run)
+    return seen
+
+
+def test_agent_run_needs_a_login_and_the_finance_role(client: TestClient) -> None:
+    body = {"request": "Save the monthly financial report"}
+    assert client.post("/agent/run", json=body).status_code == 401
+    assert client.post("/agent/run", json=body, headers=auth(client, "pm")).status_code == 403
+    assert client.post("/agent/run", json=body, headers=auth(client, "employee")).status_code == 403
+
+
+def test_agent_run_write_waits_for_approval_and_is_audited(client: TestClient, cfg: Config,
+                                                          monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = _fake_agent(monkeypatch)
+    headers = auth(client, "ops_manager")
+    first = client.post("/agent/run", json={"request": "Save the monthly financial report"}, headers=headers).json()
+    assert first["pending_approval"] == ["generate_business_report"] and first["saved_report_id"] is None
+    second = client.post("/agent/run", json={"request": "Save the monthly financial report", "approved": True},
+                         headers=headers).json()
+    assert second["saved_report_id"] == 7 and seen == [False, True]
+    actions = [r[0] for r in connect(cfg.path("sqlite")).execute(
+        "SELECT action FROM audit_log WHERE action LIKE 'agent_run%' ORDER BY id")]
+    assert actions[-2:] == ["agent_run", "agent_run_approved"]
+

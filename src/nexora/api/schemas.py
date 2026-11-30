@@ -52,3 +52,10 @@ class TTSRequest(BaseModel):
     """Text to read aloud."""
 
     text: str = Field(min_length=1, max_length=5000)
+
+
+class AgentRunRequest(BaseModel):
+    """Run the tool-using agent. ``approved`` lets WRITE tools run: send it only after a person said yes."""
+
+    request: str = Field(min_length=3, max_length=MAX_QUESTION_CHARS)
+    approved: bool = False
