@@ -273,6 +273,30 @@
         },
         "options": {}
       }
+    },
+    {
+      "id": "n11",
+      "name": "Show approval link",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        990,
+        100
+      ],
+      "parameters": {
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "l1",
+              "name": "approval_link",
+              "value": "={{ $execution.resumeFormUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
     }
   ],
   "connections": {
@@ -324,7 +348,7 @@
       "main": [
         [
           {
-            "node": "Human approval",
+            "node": "Show approval link",
             "type": "main",
             "index": 0
           }
@@ -361,6 +385,17 @@
         [
           {
             "node": "Rejected: nothing saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Show approval link": {
+      "main": [
+        [
+          {
+            "node": "Human approval",
             "type": "main",
             "index": 0
           }

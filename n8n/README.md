@@ -29,3 +29,7 @@ If n8n runs in Docker, use `http://host.docker.internal:8000` as `api_base`.
 
 If Login says "The service refused the connection", use `http://127.0.0.1:8000` (not `localhost`) as `api_base`: n8n resolves
 `localhost` to the IPv6 address `::1`, and the API only listens on the IPv4 address 127.0.0.1.
+
+**How to approve while the workflow runs.** After **Execute workflow**, the run stops at **Human approval** and waits.
+The node **Show approval link** (just before it) has already run: open it and copy `approval_link` into a browser tab.
+The form opens; choose Approve or Reject and submit, and the workflow continues.
