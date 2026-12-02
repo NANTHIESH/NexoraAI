@@ -495,7 +495,7 @@ is `POST /agent/run` (owner and operations manager only).
 
 ## Team
 
-Nanthiesh Mohanavel, Dhavalkumar Patel, Ameni Jemai.
+Nanthiesh Mohanavel, Dhavalkumar Patel, Ameni Jemai, Eya Dridi
 
 ## License
 
